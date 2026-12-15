@@ -1,6 +1,5 @@
 // Preguntas del test de Prevención de Riesgos Laborales (PRL).
-// "a" es el índice de la respuesta correcta (0 = A, 1 = B, 2 = C, 3 = D).
-// "j" = justificación corta.
+// t: "teoria" = Preguntas tipo test · t: "vf" = Verdadero o Falso
 const QUESTIONS = [
   {
     q: "1.1. ¿Qué sucede en la interacción trabajo-salud?",
@@ -275,61 +274,71 @@ const QUESTIONS = [
     j: "Velar por su propia seguridad y salud y por la de las demás personas afectadas por su actividad."
   },
   {
-    q: "V/F 1. Un incidente es un suceso imprevisto que causa lesiones corporales graves al trabajador.",
+    t: "vf",
+    q: "1. Un incidente es un suceso imprevisto que causa lesiones corporales graves al trabajador.",
     o: ["Verdadera", "Falsa"],
     a: 1,
     j: "Falsa: el incidente no produce lesiones ni daños materiales, aunque puede llegar a producirlos."
   },
   {
-    q: "V/F 2. La Ley 31/1995 de Prevención de Riesgos Laborales es la norma marco fundamental en España en materia preventiva.",
+    t: "vf",
+    q: "2. La Ley 31/1995 de Prevención de Riesgos Laborales es la norma marco fundamental en España en materia preventiva.",
     o: ["Verdadera", "Falsa"],
     a: 0,
     j: "Verdadera: la Ley 31/1995, de 8 de noviembre, es la norma básica de PRL en España."
   },
   {
-    q: "V/F 3. Entre los principios preventivos se establece que debe anteponerse la protección individual a la colectiva.",
+    t: "vf",
+    q: "3. Entre los principios preventivos se establece que debe anteponerse la protección individual a la colectiva.",
     o: ["Verdadera", "Falsa"],
     a: 1,
     j: "Falsa: debe anteponerse la protección colectiva a la protección individual."
   },
   {
-    q: "V/F 4. Las pruebas de vigilancia de la salud deben respetar siempre el derecho a la intimidad y la confidencialidad médica.",
+    t: "vf",
+    q: "4. Las pruebas de vigilancia de la salud deben respetar siempre el derecho a la intimidad y la confidencialidad médica.",
     o: ["Verdadera", "Falsa"],
     a: 0,
     j: "Verdadera: el derecho a la intimidad, dignidad y confidencialidad es obligatorio."
   },
   {
-    q: "V/F 5. La formación en prevención ofrecida por la empresa debe impartirse dentro de la jornada laboral y sin coste para el trabajador.",
+    t: "vf",
+    q: "5. La formación en prevención ofrecida por la empresa debe impartirse dentro de la jornada laboral y sin coste para el trabajador.",
     o: ["Verdadera", "Falsa"],
     a: 0,
     j: "Verdadera: no puede recaer sobre el trabajador ningún coste económico."
   },
   {
-    q: "V/F 6. El estrés se trata de una respuesta emocional y física a las exigencias laborales que superan las capacidades de una persona.",
+    t: "vf",
+    q: "6. El estrés se trata de una respuesta emocional y física a las exigencias laborales que superan las capacidades de una persona.",
     o: ["Verdadera", "Falsa"],
     a: 0,
     j: "Verdadera: el estrés laboral aparece cuando las demandas superan la capacidad de respuesta."
   },
   {
-    q: "V/F 7. La empresa no tiene obligación de consultar ni permitir la participación de los trabajadores en materia de seguridad y salud.",
+    t: "vf",
+    q: "7. La empresa no tiene obligación de consultar ni permitir la participación de los trabajadores en materia de seguridad y salud.",
     o: ["Verdadera", "Falsa"],
     a: 1,
     j: "Falsa: la consulta y participación de los trabajadores es un derecho reconocido en la LPRL."
   },
   {
-    q: "V/F 8. En caso de riesgo grave e inminente, la persona trabajadora tiene derecho a interrumpir su actividad y abandonar el puesto de trabajo.",
+    t: "vf",
+    q: "8. En caso de riesgo grave e inminente, la persona trabajadora tiene derecho a interrumpir su actividad y abandonar el puesto de trabajo.",
     o: ["Verdadera", "Falsa"],
     a: 0,
     j: "Verdadera: la persona trabajadora puede abandonar el puesto ante un riesgo grave e inminente."
   },
   {
-    q: "V/F 9. El primer principio de la acción preventiva fijado en la LPRL es evitar los riesgos.",
+    t: "vf",
+    q: "9. El primer principio de la acción preventiva fijado en la LPRL es evitar los riesgos.",
     o: ["Verdadera", "Falsa"],
     a: 0,
     j: "Verdadera: evitar los riesgos es el primer principio del artículo 15 de la LPRL."
   },
   {
-    q: "V/F 10. Informar inmediatamente a los superiores sobre situaciones que entrañen un riesgo es un deber de la persona trabajadora.",
+    t: "vf",
+    q: "10. Informar inmediatamente a los superiores sobre situaciones que entrañen un riesgo es un deber de la persona trabajadora.",
     o: ["Verdadera", "Falsa"],
     a: 0,
     j: "Verdadera: es deber del trabajador informar de inmediato a su superior jerárquico y a los designados para la prevención."

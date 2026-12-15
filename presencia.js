@@ -19,7 +19,7 @@ const box = document.getElementById("online");
 const totalEl = document.getElementById("online-total");
 const panel = document.getElementById("online-detail");
 
-const SITIOS = { menu: "en el menú", teoria: "en el test teórico", conceptos: "en el ejercicio 1", casos: "en el ejercicio 2" };
+const SITIOS = { menu: "en el menú", teoria: "en el test teórico", vf: "en verdadero o falso", conceptos: "en el ejercicio 1", casos: "en el ejercicio 2" };
 const MAX_USUARIOS = 50;
 const VIDA_MS = 24 * 60 * 60 * 1000; // la última conexión se borra a las 24 horas
 

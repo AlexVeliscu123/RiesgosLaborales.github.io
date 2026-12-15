@@ -50,15 +50,14 @@
       </header>
 
       <div class="modes">
-        <button type="button" class="mode-card" data-mode="teoria">
+        <button type="button" class="mode-card" data-open="teoria-menu">
           <span class="mode-emoji">📘</span>
           <span class="mode-title">Test teórico</span>
-          <span class="mode-desc">LPRL, accidente e incidente, factores de riesgo, derechos y deberes, verdadero o falso…</span>
+          <span class="mode-desc">Elige entre preguntas tipo test o verdadero y falso sobre LPRL, accidentes y derechos.</span>
           <span class="mode-meta">
-            <span class="pill" id="count-teoria">0 preguntas</span>
-            <span class="pill best" id="best-teoria"></span>
+            <span class="pill" id="count-teoria-total">2 bloques</span>
           </span>
-          <span class="mode-go">Empezar →</span>
+          <span class="mode-go">Elegir bloque →</span>
         </button>
         <button type="button" class="mode-card" data-open="practica">
           <span class="mode-emoji">🧪</span>
@@ -78,6 +77,47 @@
       </label>
     </section>
 
+    <!-- Submenú de test teórico: elegir tipo test o verdadero/falso -->
+    <section id="teoria-menu" class="screen hidden">
+      <header class="hero">
+        <span class="hero-icon">📘</span>
+        <h1>Test teórico</h1>
+        <p class="muted">¿Qué bloque quieres practicar?</p>
+      </header>
+
+      <div class="modes">
+        <button type="button" class="mode-card" data-mode="teoria">
+          <span class="mode-emoji">📝</span>
+          <span class="mode-title">Preguntas tipo test</span>
+          <span class="mode-desc">Cuestionarios de opción múltiple sobre LPRL, accidentes, factores de riesgo y deberes.</span>
+          <span class="mode-meta">
+            <span class="pill" id="count-teoria">0 preguntas</span>
+            <span class="pill best" id="best-teoria"></span>
+          </span>
+          <span class="mode-go">Empezar →</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="vf">
+          <span class="mode-emoji">✅</span>
+          <span class="mode-title">Verdadero o Falso</span>
+          <span class="mode-desc">Indica si cada afirmación sobre prevención, formación y derechos es verdadera o falsa.</span>
+          <span class="mode-meta">
+            <span class="pill" id="count-vf">0 afirmaciones</span>
+            <span class="pill best" id="best-vf"></span>
+          </span>
+          <span class="mode-go">Empezar →</span>
+        </button>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="shuffle3" checked>
+        <span class="track"><span class="thumb"></span></span>
+        <span>Mezclar el orden de las preguntas</span>
+      </label>
+
+      <p class="back-row"><button type="button" id="btn-back-teoria" class="link-btn">← Volver al menú</button></p>
+    </section>
+
+    <!-- Submenú de práctica -->
     <section id="practica" class="screen hidden">
       <header class="hero">
         <span class="hero-icon">🧪</span>
@@ -178,11 +218,11 @@
   </section>
 
   <script src="nombre.js?v=1"></script>
-  <script src="questions.js?v=1"></script>
+  <script src="questions.js?v=2"></script>
   <script src="practica.js?v=1"></script>
-  <script src="script.js?v=1"></script>
+  <script src="script.js?v=2"></script>
   <script src="asistente.js?v=1"></script>
-  <script type="module" src="presencia.js?v=1"></script>
+  <script type="module" src="presencia.js?v=2"></script>
   <script type="module" src="ranking.js?v=1"></script>
 </body>
 </html>

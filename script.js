@@ -2,23 +2,26 @@
   const $ = (id) => document.getElementById(id);
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
   const MODES = {
-    teoria: { name: "Test teórico", badge: "📘 Test teórico", unit: "preguntas", hint: "Atajos: A–D o 1–4 para responder · Enter para continuar" },
+    teoria: { name: "Preguntas tipo test", badge: "📝 Tipo test", unit: "preguntas", hint: "Atajos: A–D o 1–4 para responder · Enter para continuar" },
+    vf: { name: "Verdadero o Falso", badge: "✅ Verdadero o Falso", unit: "afirmaciones", hint: "Atajos: A–B o 1–2 para responder · Enter para continuar" },
     conceptos: { name: "Ejercicio 1: Conceptos", badge: "📋 Conceptos PRL", unit: "casos", hint: "Atajos: A–F o 1–6 para responder · Enter para continuar" },
     casos: { name: "Ejercicio 2: Situaciones", badge: "⚠️ Situaciones PRL", unit: "casos", hint: "Atajos: A–D o 1–4 para responder · Enter para continuar" },
-    examen: { name: "Simulación de examen", badge: "🎓 Examen", unit: "preguntas", hint: "Examen PRL: preguntas variadas de teoría y práctica · Atajos: A–F o 1–6 · Enter para continuar" }
+    examen: { name: "Simulación de examen", badge: "🎓 Examen", unit: "preguntas", hint: "Examen PRL: preguntas variadas de teoría, V/F y práctica · Atajos: A–F o 1–6 · Enter para continuar" }
   };
   const TESTS = Object.keys(MODES).filter((k) => k !== "examen");
-  const EXAMEN = { teoria: 16, conceptos: 4, casos: 4 };
+  const EXAMEN = { teoria: 12, vf: 4, conceptos: 4, casos: 4 };
   const PROB_EXAMEN = 80;
 
   let numTeoria = 0;
+  let numVf = 0;
   QUESTIONS.forEach((item) => {
     item.t = item.t || "teoria";
     if (item.t === "teoria") item.n = ++numTeoria;
+    if (item.t === "vf") item.n = ++numVf;
     item.partes = item.partes || [{ o: item.o, a: item.a }];
   });
 
-  const screens = { start: $("start"), practica: $("practica"), quiz: $("quiz"), result: $("result") };
+  const screens = { start: $("start"), teoriaMenu: $("teoria-menu"), practica: $("practica"), quiz: $("quiz"), result: $("result") };
   let mode = "teoria";
   let retrying = false;
   let order = [];
@@ -114,14 +117,18 @@
         : "Probabilidad estimada de aprobar, según tus últimos intentos en los tests";
   }
 
+  const esTeoriaMenu = (t) => t === "teoria" || t === "vf";
   const esPractica = (t) => t === "conceptos" || t === "casos";
   function backToMenu() {
     refreshMenu();
-    show(esPractica(mode) ? "practica" : "start");
+    if (esTeoriaMenu(mode)) show("teoriaMenu");
+    else if (esPractica(mode)) show("practica");
+    else show("start");
   }
 
   function refreshMenu() {
     paintProb();
+    $("count-teoria-total").textContent = "2 bloques · " + (indicesOf("teoria").length + indicesOf("vf").length) + " preguntas";
     $("count-practica").textContent = "2 ejercicios · " + (indicesOf("conceptos").length + indicesOf("casos").length) + " preguntas";
     TESTS.forEach((t) => {
       const n = indicesOf(t).length;
@@ -146,7 +153,7 @@
 
   function startExam() {
     const pick = (t, n) => shuffleArray(indicesOf(t)).slice(0, n);
-    const indices = [...pick("teoria", EXAMEN.teoria), ...pick("conceptos", EXAMEN.conceptos), ...pick("casos", EXAMEN.casos)];
+    const indices = [...pick("teoria", EXAMEN.teoria), ...pick("vf", EXAMEN.vf), ...pick("conceptos", EXAMEN.conceptos), ...pick("casos", EXAMEN.casos)];
     startQuiz("examen", indices, false, true);
   }
 
@@ -157,7 +164,7 @@
     $("score-live").textContent = `Aciertos: ${totalOk()}`;
     $("bar-fill").style.width = `${(current / order.length) * 100}%`;
     $("badge").textContent = MODES[item.t].badge;
-    $("question").textContent = item.t === "teoria" ? item.q : `${item.n}) ${item.q}`;
+    $("question").textContent = (item.t === "teoria" || item.t === "vf") ? item.q : `${item.n}) ${item.q}`;
     $("question").classList.toggle("sticky-q", item.partes.length > 1);
     $("feedback").textContent = "";
     $("feedback").className = "feedback";
@@ -220,7 +227,7 @@
       fb.classList.add("bad");
     }
 
-    if (item.j && (item.t !== "teoria" || !ok)) {
+    if (item.j && (!esTeoriaMenu(item.t) || !ok)) {
       $("just").textContent = "💡 " + item.j;
       $("just").classList.remove("hidden");
     }
@@ -340,11 +347,23 @@
   $("btn-exit").addEventListener("click", backToMenu);
   $("btn-menu").addEventListener("click", backToMenu);
   document.querySelectorAll("[data-open]").forEach((card) => {
-    card.addEventListener("click", () => show(card.dataset.open));
+    card.addEventListener("click", () => {
+      const target = card.dataset.open === "teoria-menu" ? "teoriaMenu" : card.dataset.open;
+      show(target);
+    });
   });
+  $("btn-back-teoria").addEventListener("click", () => show("start"));
   $("btn-back-practica").addEventListener("click", () => show("start"));
-  $("shuffle").addEventListener("change", () => { $("shuffle2").checked = $("shuffle").checked; });
-  $("shuffle2").addEventListener("change", () => { $("shuffle").checked = $("shuffle2").checked; });
+
+  const syncShuffle = (val) => {
+    $("shuffle").checked = val;
+    $("shuffle2").checked = val;
+    $("shuffle3").checked = val;
+  };
+  $("shuffle").addEventListener("change", () => syncShuffle($("shuffle").checked));
+  $("shuffle2").addEventListener("change", () => syncShuffle($("shuffle2").checked));
+  $("shuffle3").addEventListener("change", () => syncShuffle($("shuffle3").checked));
+
   $("btn-restart").addEventListener("click", () => {
     if (mode === "examen") startExam();
     else startQuiz(mode, indicesOf(mode), false);
