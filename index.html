@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test de Riesgos Laborales (PRL): test teórico y ejercicios prácticos.">
+  <meta name="theme-color" content="#ea580c">
+  <title>Test de Riesgos Laborales</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script>
+    try {
+      var t = localStorage.getItem("test-prl-tema");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema"></button>
+
+  <div id="prob" class="prob" role="status" aria-live="polite">
+    <span class="prob-label">🎯 Aprobar</span>
+    <strong id="prob-val" class="prob-val">Haz un test</strong>
+  </div>
+
+  <div id="online" class="online hidden" role="status" aria-live="polite" aria-label="Personas en línea">
+    <span class="online-main"><span class="online-dot"></span><span id="online-total"></span></span>
+    <div class="online-detail" id="online-detail"></div>
+  </div>
+
+  <dialog id="nombre-dialog" class="nombre-dialog" aria-labelledby="nombre-titulo">
+    <form id="nombre-form" novalidate>
+      <span class="hero-icon">👋</span>
+      <h2 id="nombre-titulo">¿Cómo te llamas?</h2>
+      <p class="muted">Elige tu nombre de usuario. Todo el mundo en la web podrá verlo, junto a tu última conexión.</p>
+      <input id="nombre-input" type="text" maxlength="20" placeholder="Nombre de usuario" aria-label="Nombre de usuario" autocomplete="nickname" autofocus>
+      <p id="nombre-error" class="nombre-error" aria-live="polite"></p>
+      <button type="submit" class="btn primary">Entrar</button>
+    </form>
+  </dialog>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="app">
+
+    <section id="start" class="screen">
+      <header class="hero">
+        <span class="hero-icon">🦺</span>
+        <h1>Test de Riesgos Laborales</h1>
+        <p class="muted">Elige qué quieres practicar. Cada prueba es independiente y se corrige al momento.</p>
+      </header>
+
+      <div class="modes">
+        <button type="button" class="mode-card" data-mode="teoria">
+          <span class="mode-emoji">📘</span>
+          <span class="mode-title">Test teórico</span>
+          <span class="mode-desc">LPRL, accidente e incidente, factores de riesgo, derechos y deberes, verdadero o falso…</span>
+          <span class="mode-meta">
+            <span class="pill" id="count-teoria">0 preguntas</span>
+            <span class="pill best" id="best-teoria"></span>
+          </span>
+          <span class="mode-go">Empezar →</span>
+        </button>
+        <button type="button" class="mode-card" data-open="practica">
+          <span class="mode-emoji">🧪</span>
+          <span class="mode-title">Práctica</span>
+          <span class="mode-desc">Dos ejercicios prácticos: conceptos y definiciones, o situaciones y factores de riesgo.</span>
+          <span class="mode-meta">
+            <span class="pill" id="count-practica">2 ejercicios</span>
+          </span>
+          <span class="mode-go">Elegir ejercicio →</span>
+        </button>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="shuffle" checked>
+        <span class="track"><span class="thumb"></span></span>
+        <span>Mezclar el orden de las preguntas</span>
+      </label>
+    </section>
+
+    <section id="practica" class="screen hidden">
+      <header class="hero">
+        <span class="hero-icon">🧪</span>
+        <h1>Práctica</h1>
+        <p class="muted">¿Qué ejercicio quieres hacer?</p>
+      </header>
+
+      <div class="modes">
+        <button type="button" class="mode-card" data-mode="conceptos">
+          <span class="mode-emoji">📋</span>
+          <span class="mode-title">Ejercicio 1: Conceptos</span>
+          <span class="mode-desc">Identifica el concepto de PRL que corresponde a cada definición o enunciado.</span>
+          <span class="mode-meta">
+            <span class="pill" id="count-conceptos">0 casos</span>
+            <span class="pill best" id="best-conceptos"></span>
+          </span>
+          <span class="mode-go">Empezar →</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="casos">
+          <span class="mode-emoji">⚠️</span>
+          <span class="mode-title">Ejercicio 2: Situaciones</span>
+          <span class="mode-desc">Aplica la normativa preventiva a casos prácticos, factores de riesgo y actuaciones.</span>
+          <span class="mode-meta">
+            <span class="pill" id="count-casos">0 casos</span>
+            <span class="pill best" id="best-casos"></span>
+          </span>
+          <span class="mode-go">Empezar →</span>
+        </button>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="shuffle2" checked>
+        <span class="track"><span class="thumb"></span></span>
+        <span>Mezclar el orden de las preguntas</span>
+      </label>
+
+      <p class="back-row"><button type="button" id="btn-back-practica" class="link-btn">← Volver al menú</button></p>
+    </section>
+
+    <section id="quiz" class="screen hidden">
+      <div class="top">
+        <button type="button" id="btn-exit" class="link-btn">← Salir</button>
+        <span id="mode-name" class="mode-name"></span>
+        <span id="score-live" class="score-live">Aciertos: 0</span>
+      </div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <div class="meta-row">
+        <span id="counter" class="counter">Pregunta 1</span>
+        <span id="badge" class="badge"></span>
+      </div>
+      <div class="card">
+        <h2 id="question"></h2>
+        <div id="options" class="options"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div id="just" class="just hidden"></div>
+        <button id="btn-next" class="btn primary hidden">Siguiente</button>
+      </div>
+      <p class="hint muted" id="hint"></p>
+    </section>
+
+    <section id="result" class="screen hidden">
+      <div class="card result-card">
+        <p class="muted" id="result-mode"></p>
+        <div class="ring" id="ring"><div class="ring-inner"><strong id="ring-pct">0%</strong><span id="ring-num" class="muted">0 / 0</span></div></div>
+        <p id="final-msg" class="final-msg"></p>
+        <p id="best-msg" class="muted"></p>
+        <div class="actions">
+          <button id="btn-retry-wrong" class="btn primary">Repetir solo los fallos</button>
+          <button id="btn-restart" class="btn">Repetir este test</button>
+          <button id="btn-menu" class="btn ghost">Elegir otro test</button>
+        </div>
+      </div>
+      <div id="review"></div>
+    </section>
+
+  </main>
+
+  <button type="button" id="rk-fab" class="chat-fab hidden" aria-label="Abrir ranking">🏆</button>
+  <section id="rk-panel" class="chat-panel hidden" aria-label="Ranking">
+    <div class="chat-head">
+      <span>🏆 Ranking · probabilidad de aprobar</span>
+      <button type="button" id="rk-close" class="chat-close" aria-label="Cerrar ranking">✕</button>
+    </div>
+    <div id="rk-list" class="chat-list"></div>
+  </section>
+
+  <button type="button" id="ay-fab" class="chat-fab ayuda-left" aria-label="Abrir buscador de ayuda">🔍</button>
+  <section id="ay-panel" class="chat-panel ayuda-left hidden" aria-label="Buscador de ayuda sobre los tests">
+    <div class="chat-head">
+      <span>🔍 Pregúntame sobre PRL</span>
+      <button type="button" id="ay-close" class="chat-close" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="ay-list" class="chat-list"></div>
+    <form id="ay-form" class="chat-form">
+      <input id="ay-input" type="text" placeholder="Escribe tu duda…" autocomplete="off" maxlength="120">
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <script src="nombre.js?v=1"></script>
+  <script src="questions.js?v=1"></script>
+  <script src="practica.js?v=1"></script>
+  <script src="script.js?v=1"></script>
+  <script src="asistente.js?v=1"></script>
+  <script type="module" src="presencia.js?v=1"></script>
+  <script type="module" src="ranking.js?v=1"></script>
+</body>
+</html>
