@@ -74,8 +74,8 @@ const QUESTIONS = [
       "Supone para el accidentado un coste humano y económico.",
       "Las respuestas a) y b) son correctas."
     ],
-    a: 2,
-    j: "La siniestralidad genera costes humanos y económicos tanto para la persona trabajadora como para la empresa y la sociedad."
+    a: 1,
+    j: "Para la persona accidentada supone un coste humano y económico (la opción a) es falsa porque también hay coste para la sociedad, y por eso la c) no es válida)."
   },
   {
     q: "1.9. Para que un accidente sea calificado como accidente de trabajo, ¿qué requisitos exige la jurisprudencia?",
@@ -96,6 +96,56 @@ const QUESTIONS = [
     ],
     a: 2,
     j: "La enfermedad profesional se contrae a consecuencia del trabajo ejecutado por cuenta ajena en actividades especificadas y por acción de elementos o sustancias."
+  },
+  {
+    q: "1.12. Nombra tres factores de riesgo relacionados con las condiciones de seguridad.",
+    o: [
+      "Caídas, golpes y cortes, y riesgos eléctricos.",
+      "Ruido, vibraciones y radiaciones.",
+      "Polvos, gases y vapores."
+    ],
+    a: 0,
+    j: "Las condiciones de seguridad engloban caídas, golpes, cortes y riesgos eléctricos."
+  },
+  {
+    q: "1.13. Enumera factores de riesgo relacionados con el ambiente físico.",
+    o: [
+      "Caídas, golpes y cortes.",
+      "Ruido, vibraciones, radiaciones, temperatura e iluminación.",
+      "Polvos, gases y vapores."
+    ],
+    a: 1,
+    j: "El ambiente físico incluye ruido, vibraciones, radiaciones, temperatura e iluminación."
+  },
+  {
+    q: "1.14. ¿Cuáles son los factores de riesgo relacionados con el ambiente químico?",
+    o: [
+      "Ruido, vibraciones y radiaciones.",
+      "Caídas, golpes y cortes.",
+      "Polvos, gases y vapores."
+    ],
+    a: 2,
+    j: "El ambiente químico incluye contaminantes como polvos, gases y vapores."
+  },
+  {
+    q: "1.18. ¿En qué ley se recoge la prevención de riesgos laborales?",
+    o: [
+      "Real Decreto 486/1997, de 14 de abril, sobre lugares de trabajo.",
+      "Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales.",
+      "Ley 14/1986, de 25 de abril, General de Sanidad."
+    ],
+    a: 1,
+    j: "La Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales es la norma marco en España."
+  },
+  {
+    q: "1.19. Completa la afirmación: «______ son aquellas que se producen como resultado de la exposición a factores de riesgo en el entorno laboral.»",
+    o: [
+      "Las enfermedades profesionales",
+      "Los incidentes",
+      "Los equipos de protección individual"
+    ],
+    a: 0,
+    j: "Las enfermedades profesionales se producen por la exposición a factores de riesgo en el entorno laboral."
   },
   {
     q: "Test 1. ¿Cuál es el primer principio de la acción preventiva regulado en el artículo 15 de la LPRL?",
@@ -342,5 +392,40 @@ const QUESTIONS = [
     o: ["Verdadera", "Falsa"],
     a: 0,
     j: "Verdadera: es deber del trabajador informar de inmediato a su superior jerárquico y a los designados para la prevención."
+  },
+  {
+    t: "vf",
+    q: "1.20.1. El riesgo laboral es la probabilidad de que una persona trabajadora sufra un determinado daño derivado del trabajo.",
+    o: ["Verdadera", "Falsa"],
+    a: 0,
+    j: "Verdadera: es la definición de riesgo laboral."
+  },
+  {
+    t: "vf",
+    q: "1.20.2. En el accidente de trabajo, la lesión corporal incluye también las patologías de naturaleza psíquica o psicológica.",
+    o: ["Verdadera", "Falsa"],
+    a: 0,
+    j: "Verdadera: la lesión corporal abarca también las patologías psíquicas o psicológicas."
+  },
+  {
+    t: "vf",
+    q: "1.20.3. La fatiga es un estado de agotamiento físico, mental y emocional que puede ser el resultado del estrés prolongado en el trabajo.",
+    o: ["Verdadera", "Falsa"],
+    a: 0,
+    j: "Verdadera (según la ficha de clase)."
+  },
+  {
+    t: "vf",
+    q: "1.20.4. El mobbing es un estado de agotamiento físico, emocional y mental causado por un estrés laboral crónico.",
+    o: ["Verdadera", "Falsa"],
+    a: 1,
+    j: "Falsa: el mobbing es el hostigamiento psicológico continuo; el agotamiento por estrés crónico es el burnout."
+  },
+  {
+    t: "vf",
+    q: "1.20.5. Las directivas comunitarias en materia de PRL establecen las bases para garantizar la seguridad y salud de las personas trabajadoras en toda la UE.",
+    o: ["Verdadera", "Falsa"],
+    a: 0,
+    j: "Verdadera: las directivas europeas fijan el marco mínimo común en toda la UE."
   }
 ];

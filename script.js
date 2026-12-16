@@ -4,7 +4,7 @@
   const MODES = {
     teoria: { name: "Preguntas tipo test", badge: "📝 Tipo test", unit: "preguntas", hint: "Atajos: A–D o 1–4 para responder · Enter para continuar" },
     vf: { name: "Verdadero o Falso", badge: "✅ Verdadero o Falso", unit: "afirmaciones", hint: "Atajos: A–B o 1–2 para responder · Enter para continuar" },
-    conceptos: { name: "Ejercicio 1: Conceptos", badge: "📋 Conceptos PRL", unit: "casos", hint: "Atajos: A–F o 1–6 para responder · Enter para continuar" },
+    conceptos: { name: "Ejercicio 1: Conceptos", badge: "📋 Conceptos PRL", unit: "casos", hint: "Atajos: A–E o 1–5 para responder · En la tabla, usa los desplegables · Enter para continuar" },
     casos: { name: "Ejercicio 2: Situaciones", badge: "⚠️ Situaciones PRL", unit: "casos", hint: "Atajos: A–D o 1–4 para responder · Enter para continuar" },
     examen: { name: "Simulación de examen", badge: "🎓 Examen", unit: "preguntas", hint: "Examen PRL: preguntas variadas de teoría, V/F y práctica · Atajos: A–F o 1–6 · Enter para continuar" }
   };
@@ -164,8 +164,8 @@
     $("score-live").textContent = `Aciertos: ${totalOk()}`;
     $("bar-fill").style.width = `${(current / order.length) * 100}%`;
     $("badge").textContent = MODES[item.t].badge;
-    $("question").textContent = (item.t === "teoria" || item.t === "vf") ? item.q : `${item.n}) ${item.q}`;
-    $("question").classList.toggle("sticky-q", item.partes.length > 1);
+    $("question").textContent = (item.t === "teoria" || item.t === "vf" || item.tabla) ? item.q : `${item.n}) ${item.q}`;
+    $("question").classList.toggle("sticky-q", item.partes.length > 1 && !item.tabla);
     $("feedback").textContent = "";
     $("feedback").className = "feedback";
     $("just").classList.add("hidden");
@@ -176,6 +176,7 @@
     picks = item.partes.map(() => null);
     const box = $("options");
     box.innerHTML = "";
+    if (item.tabla) { renderTabla(item, box); return; }
     item.partes.forEach((parte, n) => {
       const group = document.createElement("div");
       group.className = "options group";
@@ -193,6 +194,59 @@
     });
   }
 
+  function renderTabla(item, box) {
+    const wrap = document.createElement("div");
+    wrap.className = "tabla-wrap";
+    const table = document.createElement("table");
+    table.className = "tabla-rel";
+    const thead = document.createElement("thead");
+    thead.innerHTML = "<tr><th>Concepto</th><th>Solución</th><th>Definición</th></tr>";
+    table.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    item.tabla.conceptos.forEach((c, n) => {
+      const tr = document.createElement("tr");
+      tr.dataset.n = n;
+      const td1 = document.createElement("td");
+      td1.className = "tr-concepto";
+      td1.textContent = `${n + 1}. ${c}`;
+      const td2 = document.createElement("td");
+      td2.className = "tr-sol";
+      const sel = document.createElement("select");
+      sel.setAttribute("aria-label", `Solución para ${c}`);
+      const ph = document.createElement("option");
+      ph.value = "";
+      ph.textContent = "Elige…";
+      sel.appendChild(ph);
+      item.tabla.defs.forEach((_, i) => {
+        const op = document.createElement("option");
+        op.value = String(i);
+        op.textContent = letterOf(i).toLowerCase() + ")";
+        sel.appendChild(op);
+      });
+      sel.addEventListener("change", () => {
+        picks[n] = sel.value === "" ? null : Number(sel.value);
+        $("btn-check").disabled = picks.some((p) => p === null);
+      });
+      td2.appendChild(sel);
+      const td3 = document.createElement("td");
+      td3.className = "tr-def";
+      td3.textContent = `${letterOf(n).toLowerCase()}) ${item.tabla.defs[n]}`;
+      tr.append(td1, td2, td3);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    box.appendChild(wrap);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "btn-check";
+    btn.className = "btn primary";
+    btn.textContent = "Comprobar";
+    btn.disabled = true;
+    btn.addEventListener("click", () => { if (!answered && picks.every((p) => p !== null)) correct(); });
+    box.appendChild(btn);
+  }
+
   function choose(n, i) {
     if (answered) return;
     picks[n] = i;
@@ -205,7 +259,23 @@
     const item = QUESTIONS[qIndex];
     givenAnswers[qIndex] = picks.slice();
 
-    $("options").querySelectorAll(".group").forEach((group, n) => {
+    if (item.tabla) {
+      $("btn-check").classList.add("hidden");
+      $("options").querySelectorAll("tr[data-n]").forEach((tr) => {
+        const n = Number(tr.dataset.n);
+        const sel = tr.querySelector("select");
+        sel.disabled = true;
+        const bien = picks[n] === item.partes[n].a;
+        tr.classList.add(bien ? "ok" : "bad");
+        if (!bien) {
+          const ayuda = document.createElement("span");
+          ayuda.className = "tr-ayuda";
+          ayuda.textContent = `Correcta: ${letterOf(item.partes[n].a).toLowerCase()})`;
+          tr.querySelector(".tr-sol").appendChild(ayuda);
+        }
+      });
+    }
+    if (!item.tabla) $("options").querySelectorAll(".group").forEach((group, n) => {
       const a = item.partes[n].a;
       group.querySelectorAll(".option").forEach((b, idx) => {
         b.disabled = true;
@@ -219,8 +289,12 @@
     const ok = isOk(qIndex);
     const fb = $("feedback");
     if (ok) {
-      fb.textContent = "✅ ¡Correcto!";
+      fb.textContent = item.tabla ? "✅ ¡Toda la tabla correcta!" : "✅ ¡Correcto!";
       fb.classList.add("ok");
+    } else if (item.tabla) {
+      const fallos = item.partes.filter((p, n) => picks[n] !== p.a).length;
+      fb.textContent = `❌ Has fallado ${fallos} de ${item.partes.length}. Revisa las filas marcadas en rojo.`;
+      fb.classList.add("bad");
     } else {
       const buena = item.partes.map((p) => `${letterOf(p.a)}) ${p.o[p.a]}`).join(" + ");
       fb.textContent = `❌ Incorrecto. La respuesta correcta es ${buena}.`;
@@ -300,7 +374,15 @@
         q.appendChild(strong);
         div.appendChild(q);
 
-        item.partes.forEach((p, n) => {
+        if (item.tabla) {
+          item.partes.forEach((p, n) => {
+            if (chosen[n] === p.a) return;
+            const l = document.createElement("p");
+            l.className = "your";
+            l.textContent = `${item.tabla.conceptos[n]}: pusiste ${letterOf(chosen[n]).toLowerCase()}) y era ${letterOf(p.a).toLowerCase()}) ${p.o[p.a]}`;
+            div.appendChild(l);
+          });
+        } else item.partes.forEach((p, n) => {
           const fine = chosen[n] === p.a;
           if (!fine) {
             const mine = document.createElement("p");
@@ -381,6 +463,7 @@
     }
     if (answered) return;
     const item = QUESTIONS[order[current]];
+    if (item.tabla) return;
     const keys = ["a", "b", "c", "d", "e", "f"];
     let idx = keys.indexOf(k);
     if (idx === -1 && /^[1-6]$/.test(k)) idx = Number(k) - 1;

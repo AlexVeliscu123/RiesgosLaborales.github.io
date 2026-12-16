@@ -1,56 +1,44 @@
 // Ejercicios prácticos de Prevención de Riesgos Laborales (PRL).
 
 const CONCEPTOS_PRL = [
-  "Riesgo laboral",
   "Accidente de trabajo",
   "Incidente",
-  "Enfermedad profesional",
-  "Equipo de protección individual (EPI)",
-  "Fatiga laboral"
+  "Riesgo laboral",
+  "Fatiga laboral",
+  "Equipo de protección individual (EPI)"
 ];
 
+// Actividad 1: emparejar definiciones y conceptos (a = posición en CONCEPTOS_PRL)
 const PRACTICA_CONCEPTOS = [
   {
     n: 1,
-    q: "Posibilidad de que una persona trabajadora sufra un determinado daño derivado del trabajo.",
-    a: 0,
-    j: "Definición legal de riesgo laboral (probabilidad de sufrir un daño derivado del trabajo)."
+    q: "Estado de agotamiento físico, mental y emocional que puede ser el resultado del estrés prolongado en el trabajo.",
+    a: 3,
+    j: "Según la ficha de clase, corresponde a fatiga laboral."
   },
   {
     n: 2,
-    q: "Toda lesión corporal que el trabajador sufra con ocasión o como consecuencia del trabajo que ejecute por cuenta ajena.",
-    a: 1,
+    q: "Toda lesión corporal que el trabajador sufra con ocasión o por consecuencia del trabajo que ejecute por cuenta ajena.",
+    a: 0,
     j: "Corresponde al concepto de accidente de trabajo."
   },
   {
     n: 3,
-    q: "Suceso anormal, brusco e imprevisto que no produce lesiones ni daños materiales, pero que puede producirlos.",
+    q: "Posibilidad de que una persona trabajadora sufra un determinado daño derivado del trabajo.",
     a: 2,
-    j: "Un suceso sin daños pero con potencial de causarlos es un incidente."
+    j: "Definición legal de riesgo laboral."
   },
   {
     n: 4,
-    q: "Enfermedad contraída en el trabajo por la acción de la exposición a determinados elementos o sustancias en actividades específicas.",
-    a: 3,
-    j: "Corresponde a enfermedad profesional."
-  },
-  {
-    n: 5,
     q: "Equipos y elementos que la persona trabajadora debe utilizar correctamente para proteger su seguridad y salud.",
     a: 4,
     j: "Se refiere al equipo de protección individual (EPI)."
   },
   {
-    n: 6,
-    q: "Disminución de la capacidad física o mental tras haber realizado un trabajo durante un tiempo determinado.",
-    a: 5,
-    j: "Es la definición de fatiga laboral."
-  },
-  {
-    n: 7,
-    q: "Suceso anormal y repentino que ocurre en el curso de la actividad laboral y provoca lesiones, enfermedades o daños.",
+    n: 5,
+    q: "Suceso anormal, brusco e imprevisto que no produce lesiones ni daños materiales, pero que puede producirlos.",
     a: 1,
-    j: "Corresponde a accidente de trabajo."
+    j: "Un suceso sin daños pero con potencial de causarlos es un incidente."
   }
 ].map((p) => ({
   t: "conceptos",
@@ -60,6 +48,27 @@ const PRACTICA_CONCEPTOS = [
   a: p.a,
   j: p.j
 }));
+
+// Ejercicio 1.11: tabla de relacionar con desplegables (a = posición de la definición correcta)
+const TABLA_CONCEPTOS = ["Riesgo", "Accidente", "Incidente", "Enfermedad", "Daños derivados del trabajo", "Condición de trabajo"];
+const TABLA_DEFINICIONES = [
+  "Suceso anormal y repentino que ocurre en el curso de la actividad laboral y que provoca lesiones, enfermedades o incluso la muerte, o daños para las cosas.",
+  "Enfermedades, patologías o lesiones sufridas con motivo u ocasión del trabajo.",
+  "Cualquier característica del trabajo que pueda tener una influencia significativa en la generación de riesgos para la seguridad y la salud del trabajador.",
+  "Posibilidad de que una persona trabajadora sufra un determinado daño derivado del trabajo.",
+  "Enfermedad contraída en el trabajo por la acción de la exposición a determinados elementos o sustancias en actividades específicas.",
+  "Suceso anormal, brusco e imprevisto que no produce lesiones ni daños materiales, pero que puede producirlos."
+];
+const TABLA_SOLUCION = [3, 0, 5, 4, 1, 2]; // Riesgo→d, Accidente→a, Incidente→f, Enfermedad→e, Daños→b, Condición→c
+
+const PRACTICA_TABLA = [{
+  t: "conceptos",
+  n: 6,
+  tabla: { conceptos: TABLA_CONCEPTOS, defs: TABLA_DEFINICIONES },
+  q: "1.11. Relaciona la terminología de la columna de la izquierda con su definición de la columna de la derecha. Elige la letra en «Solución».",
+  partes: TABLA_SOLUCION.map((a) => ({ o: TABLA_DEFINICIONES, a })),
+  j: "Riesgo → d · Accidente → a · Incidente → f · Enfermedad → e · Daños derivados del trabajo → b · Condición de trabajo → c."
+}];
 
 const SITUACIONES_OPCIONES = [
   "Condiciones de seguridad",
@@ -114,4 +123,4 @@ const PRACTICA_CASOS = [
   j: p.j
 }));
 
-QUESTIONS.push(...PRACTICA_CONCEPTOS, ...PRACTICA_CASOS);
+QUESTIONS.push(...PRACTICA_CONCEPTOS, ...PRACTICA_TABLA, ...PRACTICA_CASOS);

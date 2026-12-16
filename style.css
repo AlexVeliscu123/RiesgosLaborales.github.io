@@ -755,3 +755,21 @@ body { -webkit-tap-highlight-color: transparent; }
 .rk-pos { font-size: 1.1rem; text-align: center; font-weight: 700; color: var(--muted); }
 .rk-name { font-weight: 700; overflow-wrap: anywhere; }
 .rk-pct { font-weight: 800; color: var(--primary); }
+/* Tabla de relacionar (ejercicio 1.11) */
+.tabla-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+.tabla-rel { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 520px; }
+.tabla-rel th { text-align: left; padding: 10px 12px; background: var(--primary-soft); color: var(--text); font-weight: 700; }
+.tabla-rel td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: middle; }
+.tabla-rel .tr-concepto { font-weight: 600; width: 26%; }
+.tabla-rel .tr-sol { width: 18%; text-align: center; white-space: nowrap; }
+.tabla-rel select {
+  font: inherit; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--card); color: var(--text); cursor: pointer; max-width: 100%;
+}
+.tabla-rel select:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.tabla-rel tr.ok td { background: var(--ok-bg); }
+.tabla-rel tr.bad td { background: var(--bad-bg); }
+.tabla-rel .tr-ayuda { display: block; margin-top: 4px; font-size: 0.8rem; font-weight: 700; color: var(--ok); }
+#btn-check { margin-top: 14px; }
+#btn-check:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (max-width: 600px) { .tabla-rel { font-size: 0.85rem; } }
