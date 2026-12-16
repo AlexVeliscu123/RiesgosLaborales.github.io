@@ -26,6 +26,16 @@
         ".write": "newData.exists()",
         ".validate": "newData.hasChildren(['n','p','ts']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 20 && newData.child('p').isNumber() && newData.child('p').val() >= 0 && newData.child('p').val() <= 100 && newData.child('ts').val() == now"
       }
+    },
+    "ranking-prl": {
+      ".read": true,
+      ".indexOn": [
+        "p"
+      ],
+      "$id": {
+        ".write": "newData.exists()",
+        ".validate": "newData.hasChildren(['n','p','ts']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 20 && newData.child('p').isNumber() && newData.child('p').val() >= 0 && newData.child('p').val() <= 100 && newData.child('ts').val() == now"
+      }
     }
   }
 }

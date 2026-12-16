@@ -1,5 +1,6 @@
 // Ranking (Firebase Realtime Database): lista de mejor a peor según la probabilidad de aprobar.
-// Cada persona guarda en "ranking" solo su nombre de usuario, su porcentaje y la hora. Lo puede ver todo el mundo.
+// Cada persona guarda en "ranking-prl" solo su nombre de usuario, su porcentaje y la hora. Lo puede ver todo el mundo.
+// Nota: se usa "ranking-prl" (y no "ranking") para no mezclar los datos con la antigua web de Inteligencia Artificial.
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getDatabase, ref, set, onValue, query, orderByChild, limitToLast, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
@@ -17,6 +18,7 @@ const $ = (id) => document.getElementById(id);
 const fab = $("rk-fab");
 const panel = $("rk-panel");
 const list = $("rk-list");
+const RANKING_NODO = "ranking-prl";
 const MAX_RANKING = 20;
 const MEDALLAS = ["🥇", "🥈", "🥉"];
 
@@ -80,14 +82,14 @@ try {
     const clave = window.__nombre + "|" + p;
     if (clave === ultimo) return;
     ultimo = clave;
-    set(ref(db, "ranking/" + window.__uid), { n: window.__nombre, p, ts: serverTimestamp() }).catch(() => { ultimo = ""; });
+    set(ref(db, RANKING_NODO + "/" + window.__uid), { n: window.__nombre, p, ts: serverTimestamp() }).catch(() => { ultimo = ""; });
   };
   window.addEventListener("probabilidad", publicar);
   window.addEventListener("nombre-usuario", publicar);
   publicar();
 
   onValue(
-    query(ref(db, "ranking"), orderByChild("p"), limitToLast(MAX_RANKING)),
+    query(ref(db, RANKING_NODO), orderByChild("p"), limitToLast(MAX_RANKING)),
     (snap) => {
       const filas = [];
       snap.forEach((hijo) => {
